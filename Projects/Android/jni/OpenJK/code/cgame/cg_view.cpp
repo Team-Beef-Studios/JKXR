@@ -2134,7 +2134,9 @@ void CG_DrawActiveFrame( int serverTime, stereoFrame_t stereoView ) {
 	);
 
 	vr->third_person = cg.renderingThirdPerson;
-	vr->dualsabers = player->client->ps.dualSabers && cg.snap->ps.weapon == WP_SABER;
+	//JKXR: only treat the off hand as a saber hand while its saber is lit, so force gestures work otherwise
+	vr->dualsabers = player->client->ps.dualSabers && cg.snap->ps.weapon == WP_SABER &&
+		player->client->ps.saber[1].Active();
 
 	if ( cg.zoomMode )
 	{

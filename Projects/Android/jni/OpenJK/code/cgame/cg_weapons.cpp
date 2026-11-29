@@ -2871,22 +2871,33 @@ void CG_ToggleSaber_f( )
             player->client->ps.saber[0].Activate();
         }
     }
+    else if (player->client->ps.dualSabers)
+    {
+        //JKXR: dual sabers cycle like the staff does: both on -> off-hand saber off -> all off -> both on
+        if (player->client->ps.saber[0].Active() && player->client->ps.saber[1].Active())
+        {
+            player->client->ps.saber[1].Deactivate();
+            deactivated = true;
+        }
+        else if (player->client->ps.saber[0].Active())
+        {
+            player->client->ps.saber[0].Deactivate();
+            deactivated = true;
+        }
+        else
+        {
+            player->client->ps.saber[0].Activate();
+            player->client->ps.saber[1].Activate();
+        }
+    }
     else if (player->client->ps.saber->Active())
 	{
 		player->client->ps.saber[0].Deactivate();
-		if (player->client->ps.dualSabers)
-		{
-			player->client->ps.saber[1].Deactivate();
-		}
         deactivated = true;
 	}
 	else
 	{
 		player->client->ps.saber[0].Activate();
-		if (player->client->ps.dualSabers)
-		{
-			player->client->ps.saber[1].Activate();
-		}
 	}
 
     if (deactivated)
